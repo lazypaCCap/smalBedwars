@@ -9,7 +9,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.Bukkit;
 import java.io.File;
 public class Main extends JavaPlugin {
-    private int[] status = {2}; //初始化一个房间
+    private boolean iserrorexit = false; //默认不错误退出
     @Override
     public void onEnable(){
         String version = getDescription().getVersion();
@@ -20,10 +20,19 @@ public class Main extends JavaPlugin {
         if (!plugindire.isDirectory()){ //创建目录
             var isok=plugindire.mkdir();
             if (!isok){
+                iserrorexit=True;
                 getLogger().severe("创建目录时报错，本插件已禁用");
                 Bukkit.getPluginManager().disablePlugin(this);
                 return;
             }
         }
+        getServer().getPluginManager().registerEvents(new PlayerListener(), this);
+    }
+    @Override
+    public void onDisable(){
+        if(iserrorexit){
+            return;
+        }
+    getLogger().info("smalbedwars关闭。");
     }
 }
