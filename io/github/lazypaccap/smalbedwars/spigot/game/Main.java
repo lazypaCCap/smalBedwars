@@ -7,19 +7,55 @@ package io.github.lazyapccap.smalbedwars.spigot.game;
 import java.util.HashMap;
 import java.util.Map;
 import org.bukkit.entity.Player;
+import org.bukkit.World;
+import org.bukkit.block.Block;
 public class Main{
     private Map<Player,Map<String,String>> bigmap =new HashMap<>();
+    private Map<Integer,Map<String,String>> teammap=new HashMap<>();
     private int players=0;
+    byte status=0;//<lazypaCCap>当前0是未开局，1是正在玩，2是不可用
+    String[] teamtobed={"RED","BLUE","YELLOW","GREEN"};
+    char[] test={'a','b'};
     public void join(Player player){
         bigmap.putIfAbsent(player, new HashMap<>());
         bigmap.get(player).put("where","127");
         bigmap.get(player).put("group","127");
         bigmap.get(player).put("kills","0");
+        bigmap.get(player).put("killd","0");
         bigmap.get(player).put("name",player.getName());
         players++;
     }
     public void exit(Player player){
         bigmap.remove(player);
         players--;
+    }
+    public void kill(Player killer,Player killed){
+        if (!(status==1)){
+            String name = killed.getName;
+            World world = killed.getWorld();
+            if (killed == null){
+                io.github.lazypaccap.smalbedwars.spigot.WorldSenter.sent(world,name+"不知为何的死了。");
+                int number =bigmap.get(killed).get("killd");
+                number++;
+                bigmap.get(killed).put("killd",""+number);
+            }else{
+                String kname = killer.getName;
+                io.github.lazypaccap.smalbedwars.spigot.WorldSenter.sent(world,name+"被"+kname+"弄死了。");
+                int numberd =bigmap.get(killed).get("killd");
+                numberd++;
+                bigmap.get(killed).put("killd",""+numberd);
+                int numbers =bigmap.get(killer).get("kills");
+                numbers++;
+                bigmap.get(killer).put("killd",""+numbers);
+            }
+        }
+    }
+    public void bedbreak(Player player,Block bed){
+        if (!(status==0)){
+            String color=bed.getType().name().replace("_BED", "");
+            for(byte i=1;i<=arr.length;i++){
+                
+            }
+        }
     }
 }

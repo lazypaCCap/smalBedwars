@@ -8,10 +8,9 @@ import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.entity.Player;
-import io.github.lazypaccap.smalbedwars.spigot.game;
 public class ListenPlayerExit implements Listener{
     @EventHandler
-    public void whenJoin(PlayerQuitEvent playerinfo){
+    public void whenExit(PlayerQuitEvent playerinfo){
         Player player = playerinfo.getPlayer();
         io.github.lazypaccap.smalbedwars.spigot.game.Main.exit(player);
     }
