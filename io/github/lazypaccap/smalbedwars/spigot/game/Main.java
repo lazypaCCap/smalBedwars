@@ -16,6 +16,15 @@ public class Main{
     byte status=0;//<lazypaCCap>当前0是未开局，1是正在玩，2是不可用
     String[] teamtobed={"RED","BLUE","YELLOW","GREEN"};
     char[] test={'a','b'};
+    void trystart(){
+        if (players>3){
+            int[] playerinteam={0,0,0,0}
+            for (teamplayer=players;teamplayer>3;teamplayer=teamplayer-4){
+                for(i=0;i<3;i++){
+                    playerinteam[i]++
+                }
+            }
+        }
     public void join(Player player){
         bigmap.putIfAbsent(player, new HashMap<>());
         bigmap.get(player).put("where","127");
@@ -51,10 +60,14 @@ public class Main{
         }
     }
     public void bedbreak(Player player,Block bed){
-        if (!(status==0)){
+        if (status==1){
             String color=bed.getType().name().replace("_BED", "");
-            for(byte i=1;i<=arr.length;i++){
-                
+            for(byte i=1;i<=teamtobed.length;i++){
+                String colorname=teamtobed[i-1];
+                if (colorname==color){
+                    bigmap.get(i).put("bed","false");
+                    io.github.lazypaccap.smalbedwars.spigot.WorldSenter.sent(block.getWorld(),color+"的床被"+player.getName()+"挖了！"+color+"队不能再复活。");
+                }
             }
         }
     }

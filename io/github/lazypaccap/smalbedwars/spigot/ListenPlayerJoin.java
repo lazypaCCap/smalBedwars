@@ -17,7 +17,6 @@ public class ListenPlayerJoin implements Listener{
         player.sendMessage("§7[进服提示] §f指令：");
         player.sendMessage("§7[进服提示] §f列出可用房间 §l/sbw list §r 加入可用房间 §l/sbw join <房间ID>");
         player.sendMessage("§7[进服提示] §f获取指令帮助和关于 §l/sbw help");
-        io.github.lazypaccap.smalbedwars.spigot.game.Main.join(player);
     }
 }
         
